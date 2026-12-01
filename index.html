@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="Vivi Henriquez Leather">
 <meta property="og:title" content="Vivi Henriquez Leather | Lo rústico del cuero">
 <meta property="og:description" content="Bolsos, neceseres y accesorios de cuero hechos a mano en Coyhaique, Patagonia.">
@@ -43,7 +44,7 @@
   },
   "telephone": "+56994946869",
   "areaServed": "CL",
-  "knowsLanguage": "es",
+  "knowsLanguage": ["es", "en"],
   "sameAs": ["https://www.instagram.com/vivihenriquezleather13/"]
 }
 </script>
@@ -97,10 +98,28 @@ p{margin:0}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(13,13,13,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.75rem}
 .nav-logo img{height:44px;width:auto;mix-blend-mode:screen}
+.nav-right{display:flex;align-items:center;gap:1.5rem}
 .nav ul{display:flex;gap:1.75rem;list-style:none;margin:0;padding:0}
+.lang{display:flex;align-items:center;gap:.35rem;color:var(--muted);font-size:.75rem}
+.lang button{background:none;border:0;padding:.35rem .2rem;font:inherit;font-weight:500;letter-spacing:.16em;color:var(--muted);opacity:.6;cursor:pointer}
+.lang button[aria-pressed="true"]{opacity:1}
+.lang button[aria-pressed="true"]{color:var(--camel)}
+.lang button:hover{color:var(--hueso)}
+.burger{display:none;width:44px;height:44px;background:none;border:0;padding:10px;cursor:pointer;flex-direction:column;justify-content:center;gap:6px}
+.burger span{display:block;height:1.5px;background:var(--hueso);transition:transform .25s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
 .nav ul a{text-decoration:none;font-size:.8125rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .2s}
 .nav ul a:hover{color:var(--hueso)}
-@media (max-width:640px){.nav ul .hide-sm{display:none}.nav ul{gap:1.1rem}}
+@media (max-width:760px){
+  .nav-right{gap:.6rem}
+  .burger{display:flex}
+  .nav ul.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--ink);padding:.5rem max(16px,env(safe-area-inset-right,0px)) 1.25rem max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid rgba(237,229,217,.1)}
+  .nav ul.menu.open{display:flex}
+  .nav ul.menu a{display:block;padding:1rem 0;font-size:.9375rem;color:var(--hueso);border-bottom:1px dashed var(--stitch)}
+  .nav ul.menu li:last-child a{border-bottom:0}
+}
 
 /* hero */
 .hero{padding-block:clamp(2.5rem,6vw,5rem) clamp(3rem,7vw,6rem)}
@@ -190,11 +209,17 @@ footer{padding-block:2.2rem;color:var(--muted);font-size:.8125rem}
 <header>
   <nav class="wrap nav" aria-label="Principal">
     <a class="nav-logo" href="#inicio" aria-label="Vivi Henriquez Leather, inicio"><img src="img/logo.png" alt="VL Vivihenriquez Leather" width="666" height="505"></a>
-    <ul>
-      <li><a href="#coleccion">Colección</a></li>
-      <li class="hide-sm"><a href="#oficio">Oficio</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-    </ul>
+    <div class="nav-right">
+      <ul id="menu" class="menu">
+        <li><a href="#coleccion" data-en="Collection">Colección</a></li>
+        <li><a href="#oficio" data-en="Craft">Oficio</a></li>
+        <li><a href="#contacto" data-en="Contact">Contacto</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" id="lang-es" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">/</span><button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
   </nav>
 </header>
 
@@ -203,19 +228,19 @@ footer{padding-block:2.2rem;color:var(--muted);font-size:.8125rem}
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <img class="hero-logo" src="img/logo.png" alt="Logo VL, Vivihenriquez Leather, Lo rústico del cuero" width="666" height="505">
-        <h1>Piezas de cuero hechas a mano en la <em>Patagonia</em></h1>
-        <p class="lead">Bolsos, neceseres y accesorios cortados, cosidos y remachados uno por uno en Coyhaique.</p>
+        <h1><span data-en="Handmade leather pieces from">Piezas de cuero hechas a mano en la</span> <em>Patagonia</em></h1>
+        <p class="lead" data-en="Bags, toiletry cases and accessories, cut, stitched and riveted one by one in Coyhaique.">Bolsos, neceseres y accesorios cortados, cosidos y remachados uno por uno en Coyhaique.</p>
         <div class="ctas">
-          <a class="btn btn-solid" href="#coleccion">Ver colección</a>
+          <a class="btn btn-solid" href="#coleccion" data-en="View collection">Ver colección</a>
           <a class="btn btn-line" href="https://www.instagram.com/vivihenriquezleather13/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
-            Escríbeme
+            <span data-en="Message me">Escríbeme</span>
           </a>
         </div>
       </div>
       <figure class="hero-photo" style="margin:0">
-        <img src="img/bandolera.jpg" alt="Bandolera de cuero colgada de un poste en el campo patagónico" width="737" height="1100">
-        <figcaption>Bandolera · Coyhaique, Aysén</figcaption>
+        <img src="img/bandolera.jpg" alt="Bandolera de cuero colgada de un poste en el campo patagónico" data-en-alt="Leather crossbody bag hanging from a fence post in the Patagonian countryside" width="737" height="1100">
+        <figcaption data-en="Crossbody bag · Coyhaique, Aysén">Bandolera · Coyhaique, Aysén</figcaption>
       </figure>
     </div>
   </section>
@@ -225,12 +250,12 @@ footer{padding-block:2.2rem;color:var(--muted);font-size:.8125rem}
   <section class="manifest">
     <div class="wrap manifest-grid">
       <blockquote>
-        “Comencé con una pequeña producción de bolsos en cuero. Hecho a mano por mí.”
+        <span data-en="“I started with a small production of leather bags. Handmade by me.”">“Comencé con una pequeña producción de bolsos en cuero. Hecho a mano por mí.”</span>
         <cite>Vivi Henriquez</cite>
       </blockquote>
       <div class="manifest-body">
-        <p><strong>Vivi Henriquez Leather</strong> es un emprendimiento en cuero nacido en Coyhaique, en la Región de Aysén.</p>
-        <p>Cada pieza se trabaja a mano en un taller pequeño: el corte, la costura, los remaches y el grabado del monograma VL. El resultado son objetos simples y resistentes, con el carácter rústico del cuero que se nota al tacto y mejora con el uso.</p>
+        <p><strong>Vivi Henriquez Leather</strong> <span data-en="is a leather workshop born in Coyhaique, in Chile’s Aysén Region.">es un emprendimiento en cuero nacido en Coyhaique, en la Región de Aysén.</span></p>
+        <p data-en="Every piece is worked by hand in a small workshop: cutting, stitching, riveting and stamping the VL monogram. The result is simple, sturdy objects with the rustic character of leather, which you can feel to the touch and which only gets better with use.">Cada pieza se trabaja a mano en un taller pequeño: el corte, la costura, los remaches y el grabado del monograma VL. El resultado son objetos simples y resistentes, con el carácter rústico del cuero que se nota al tacto y mejora con el uso.</p>
       </div>
     </div>
   </section>
@@ -239,44 +264,44 @@ footer{padding-block:2.2rem;color:var(--muted);font-size:.8125rem}
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <span class="label">Colección</span>
-          <h2>Piezas para <em>todos los días</em></h2>
+          <span class="label" data-en="Collection">Colección</span>
+          <h2><span data-en="Pieces for">Piezas para</span> <em data-en="everyday use">todos los días</em></h2>
         </div>
-        <p>Producción pequeña. Cada pieza es distinta según el cuero. Consulta disponibilidad por mensaje directo.</p>
+        <p data-en="Small-batch production. Each piece is unique, depending on the hide. Message me to check availability.">Producción pequeña. Cada pieza es distinta según el cuero. Consulta disponibilidad por mensaje directo.</p>
       </div>
 
       <div class="grid">
         <figure class="item wide">
-          <div class="ph"><img src="img/tote.jpg" alt="Bolso tote de cuero café con bolsillo frontal y remaches" loading="lazy" width="825" height="1100"></div>
-          <figcaption><h3>Tote con remaches</h3><span class="tag">Bolsos</span></figcaption>
+          <div class="ph"><img src="img/tote.jpg" alt="Bolso tote de cuero café con bolsillo frontal y remaches" data-en-alt="Brown leather tote with front pocket and rivets" loading="lazy" width="825" height="1100"></div>
+          <figcaption><h3 data-en="Riveted tote">Tote con remaches</h3><span class="tag" data-en="Bags">Bolsos</span></figcaption>
         </figure>
         <figure class="item">
-          <div class="ph"><img src="img/copero.jpg" alt="Porta copa de cuero con correa, sosteniendo una copa de vino" loading="lazy" width="825" height="1100"></div>
-          <figcaption><h3>Porta copa</h3><span class="tag">Accesorios</span></figcaption>
+          <div class="ph"><img src="img/copero.jpg" alt="Porta copa de cuero con correa, sosteniendo una copa de vino" data-en-alt="Leather wine glass holder with strap, holding a glass" loading="lazy" width="825" height="1100"></div>
+          <figcaption><h3 data-en="Wine glass holder">Porta copa</h3><span class="tag" data-en="Accessories">Accesorios</span></figcaption>
         </figure>
         <figure class="item">
-          <div class="ph"><img src="img/neceser-campo.jpg" alt="Neceser de cuero camel con monograma VL grabado, sobre un tronco al aire libre" loading="lazy" width="825" height="1100"></div>
-          <figcaption><h3>Neceser</h3><span class="tag">Viaje</span></figcaption>
+          <div class="ph"><img src="img/neceser-campo.jpg" alt="Neceser de cuero camel con monograma VL grabado, sobre un tronco al aire libre" data-en-alt="Camel leather toiletry bag with stamped VL monogram, on a log outdoors" loading="lazy" width="825" height="1100"></div>
+          <figcaption><h3 data-en="Toiletry bag">Neceser</h3><span class="tag" data-en="Travel">Viaje</span></figcaption>
         </figure>
         <figure class="item">
-          <div class="ph"><img src="img/tarjeteros.jpg" alt="Dos tarjeteros de cuero, camel y café, con broche" loading="lazy" width="1100" height="1100"></div>
-          <figcaption><h3>Tarjeteros</h3><span class="tag">Pequeña marroquinería</span></figcaption>
+          <div class="ph"><img src="img/tarjeteros.jpg" alt="Dos tarjeteros de cuero, camel y café, con broche" data-en-alt="Two leather card holders, camel and brown, with snap" loading="lazy" width="1100" height="1100"></div>
+          <figcaption><h3 data-en="Card holders">Tarjeteros</h3><span class="tag" data-en="Small leather goods">Pequeña marroquinería</span></figcaption>
         </figure>
         <figure class="item">
-          <div class="ph"><img src="img/chaleco.jpg" alt="Chaleco de gamuza café con cordones en los costados" loading="lazy" width="825" height="1100"></div>
-          <figcaption><h3>Chaleco de gamuza</h3><span class="tag">Prendas</span></figcaption>
+          <div class="ph"><img src="img/chaleco.jpg" alt="Chaleco de gamuza café con cordones en los costados" data-en-alt="Brown suede vest with side lacing" loading="lazy" width="825" height="1100"></div>
+          <figcaption><h3 data-en="Suede vest">Chaleco de gamuza</h3><span class="tag" data-en="Clothing">Prendas</span></figcaption>
         </figure>
         <figure class="item">
-          <div class="ph"><img src="img/billeteras-sobre.jpg" alt="Dos billeteras largas tipo sobre, en cuero café y negro" loading="lazy" width="1100" height="1100"></div>
-          <figcaption><h3>Billetera sobre</h3><span class="tag">Pequeña marroquinería</span></figcaption>
+          <div class="ph"><img src="img/billeteras-sobre.jpg" alt="Dos billeteras largas tipo sobre, en cuero café y negro" data-en-alt="Two long envelope wallets in brown and black leather" loading="lazy" width="1100" height="1100"></div>
+          <figcaption><h3 data-en="Envelope wallet">Billetera sobre</h3><span class="tag" data-en="Small leather goods">Pequeña marroquinería</span></figcaption>
         </figure>
         <figure class="item">
-          <div class="ph"><img src="img/tabaquera.jpg" alt="Tabaquera de cuero con correa de cierre y monograma grabado" loading="lazy" width="1100" height="1100"></div>
-          <figcaption><h3>Tabaquera</h3><span class="tag">Accesorios</span></figcaption>
+          <div class="ph"><img src="img/tabaquera.jpg" alt="Tabaquera de cuero con correa de cierre y monograma grabado" data-en-alt="Leather tobacco pouch with wrap strap and stamped monogram" loading="lazy" width="1100" height="1100"></div>
+          <figcaption><h3 data-en="Tobacco pouch">Tabaquera</h3><span class="tag" data-en="Accessories">Accesorios</span></figcaption>
         </figure>
         <figure class="item">
-          <div class="ph"><img src="img/estuche.jpg" alt="Estuche de cuero café envejecido con cierre y grabado VL" loading="lazy" width="825" height="1100"></div>
-          <figcaption><h3>Estuche</h3><span class="tag">Viaje</span></figcaption>
+          <div class="ph"><img src="img/estuche.jpg" alt="Estuche de cuero café envejecido con cierre y grabado VL" data-en-alt="Distressed brown leather zip pouch with VL stamp" loading="lazy" width="825" height="1100"></div>
+          <figcaption><h3 data-en="Zip pouch">Estuche</h3><span class="tag" data-en="Travel">Viaje</span></figcaption>
         </figure>
       </div>
     </div>
@@ -284,27 +309,27 @@ footer{padding-block:2.2rem;color:var(--muted);font-size:.8125rem}
 
   <section class="oficio" id="oficio">
     <div class="wrap">
-      <span class="label">El oficio</span>
-      <h2 style="margin-top:.8rem">Lo rústico <em>del cuero</em></h2>
+      <span class="label" data-en="The craft">El oficio</span>
+      <h2 style="margin-top:.8rem"><span data-en="The rustic">Lo rústico</span> <em data-en="side of leather">del cuero</em></h2>
       <div class="oficio-grid">
         <div>
-          <h3>Hecho a mano</h3>
-          <p>Corte, costura y remaches en el taller de Coyhaique. Sin producción en serie.</p>
+          <h3 data-en="Handmade">Hecho a mano</h3>
+          <p data-en="Cut, stitched and riveted in the Coyhaique workshop. No mass production.">Corte, costura y remaches en el taller de Coyhaique. Sin producción en serie.</p>
         </div>
         <div>
-          <h3>Monograma VL</h3>
-          <p>Cada pieza lleva el sello VL grabado en el cuero, la firma del taller.</p>
+          <h3 data-en="VL monogram">Monograma VL</h3>
+          <p data-en="Every piece carries the VL stamp pressed into the leather, the workshop’s signature.">Cada pieza lleva el sello VL grabado en el cuero, la firma del taller.</p>
         </div>
         <div>
-          <h3>Pensado para durar</h3>
-          <p>Cuero de buen espesor que toma pátina con el tiempo y cuenta su propia historia.</p>
+          <h3 data-en="Made to last">Pensado para durar</h3>
+          <p data-en="Thick leather that develops a patina over time and tells its own story.">Cuero de buen espesor que toma pátina con el tiempo y cuenta su propia historia.</p>
         </div>
       </div>
       <div class="colores" aria-label="Colores disponibles en neceser">
-        <span class="label">Colores de neceser</span>
-        <span class="swatch"><i style="background:#4a2f22"></i>Café moro</span>
+        <span class="label" data-en="Toiletry bag colours">Colores de neceser</span>
+        <span class="swatch"><i style="background:#4a2f22"></i><span data-en="Dark brown">Café moro</span></span>
         <span class="swatch"><i style="background:#b07a45"></i>Camel</span>
-        <span class="swatch"><i style="background:#5b5a3c"></i>Verde musgo</span>
+        <span class="swatch"><i style="background:#5b5a3c"></i><span data-en="Moss green">Verde musgo</span></span>
       </div>
     </div>
   </section>
@@ -314,7 +339,7 @@ footer{padding-block:2.2rem;color:var(--muted);font-size:.8125rem}
       <div class="ig-row">
         <div>
           <span class="label">Instagram</span>
-          <h2 style="margin-top:.8rem">Sigue el <em>taller</em></h2>
+          <h2 style="margin-top:.8rem"><span data-en="Follow the">Sigue el</span> <em data-en="workshop">taller</em></h2>
         </div>
         <a class="ig-handle" href="https://www.instagram.com/vivihenriquezleather13/" target="_blank" rel="noopener">@vivihenriquezleather13</a>
       </div>
@@ -324,7 +349,7 @@ footer{padding-block:2.2rem;color:var(--muted);font-size:.8125rem}
         <a href="https://www.instagram.com/vivihenriquezleather13/" target="_blank" rel="noopener"><img src="img/neceser-campo.jpg" alt="Neceser en el campo" loading="lazy"></a>
         <a href="https://www.instagram.com/vivihenriquezleather13/" target="_blank" rel="noopener"><img src="img/tabaquera.jpg" alt="Tabaquera de cuero" loading="lazy"></a>
       </div>
-      <a class="btn btn-line" href="https://www.instagram.com/vivihenriquezleather13/" target="_blank" rel="noopener">Ver en Instagram</a>
+      <a class="btn btn-line" href="https://www.instagram.com/vivihenriquezleather13/" target="_blank" rel="noopener" data-en="View on Instagram">Ver en Instagram</a>
     </div>
   </section>
 
@@ -333,15 +358,15 @@ footer{padding-block:2.2rem;color:var(--muted);font-size:.8125rem}
   <section class="contacto" id="contacto">
     <div class="wrap contacto-grid">
       <div>
-        <span class="label">Contacto</span>
-        <h2 style="margin-top:.8rem">Encarga <em>tu pieza</em></h2>
-        <p class="lead">Escríbeme para consultar disponibilidad, colores o un trabajo a pedido. Respondo por Instagram y WhatsApp.</p>
-        <div class="ctas" style="display:flex;flex-wrap:wrap;gap:.9rem"><a class="btn btn-solid" id="wa-btn" href="https://www.instagram.com/vivihenriquezleather13/" target="_blank" rel="noopener">Enviar mensaje</a><a class="btn btn-line" href="https://www.instagram.com/vivihenriquezleather13/" target="_blank" rel="noopener">Instagram</a></div>
+        <span class="label" data-en="Contact">Contacto</span>
+        <h2 style="margin-top:.8rem"><span data-en="Order">Encarga</span> <em data-en="your piece">tu pieza</em></h2>
+        <p class="lead" data-en="Message me about availability, colours or a custom order. I reply on Instagram and WhatsApp.">Escríbeme para consultar disponibilidad, colores o un trabajo a pedido. Respondo por Instagram y WhatsApp.</p>
+        <div class="ctas" style="display:flex;flex-wrap:wrap;gap:.9rem"><a class="btn btn-solid" id="wa-btn" href="https://www.instagram.com/vivihenriquezleather13/" target="_blank" rel="noopener" data-en="Send a message">Enviar mensaje</a><a class="btn btn-line" href="https://www.instagram.com/vivihenriquezleather13/" target="_blank" rel="noopener">Instagram</a></div>
       </div>
       <dl class="canales">
         <div class="canal"><dt>Instagram</dt><dd><a href="https://www.instagram.com/vivihenriquezleather13/" target="_blank" rel="noopener">@vivihenriquezleather13</a></dd></div>
         <div class="canal"><dt>WhatsApp</dt><dd><a id="wa" href="https://wa.me/56994946869" target="_blank" rel="noopener">+56 9 9494 6869</a></dd></div>
-        <div class="canal"><dt>Taller</dt><dd>Coyhaique, Región de Aysén, Chile</dd></div>
+        <div class="canal"><dt data-en="Workshop">Taller</dt><dd data-en="Coyhaique, Aysén Region, Chile">Coyhaique, Región de Aysén, Chile</dd></div>
       </dl>
     </div>
   </section>
@@ -361,14 +386,60 @@ footer{padding-block:2.2rem;color:var(--muted);font-size:.8125rem}
 <script>
 // WhatsApp: poner el número real (formato internacional sin + ni espacios, ej. 56912345678)
 var WA_NUMBER = '56994946869';
-var WA_TEXT = 'Hola Vivi, vi tu web y quiero consultar por una pieza de cuero.';
-(function(){
+var WA_TEXT = {es:'Hola Vivi, vi tu web y quiero consultar por una pieza de cuero.', en:'Hi Vivi, I saw your website and would like to ask about a leather piece.'};
+function setWhatsApp(){
   if(!WA_NUMBER) return; // sin número: el botón sigue llevando a Instagram
-  var url='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(WA_TEXT);
+  var url='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(WA_TEXT[window.VHL_LANG||'es']);
   var n=WA_NUMBER.replace(/^56(9)(\d{4})(\d{4})$/,'+56 $1 $2 $3');
   var a=document.getElementById('wa');a.href=url;a.textContent=n;a.classList.remove('placeholder');
-  var b=document.getElementById("wa-btn");b.href=url;b.textContent="Escribir por WhatsApp";
+  var b=document.getElementById("wa-btn");b.href=url;b.setAttribute('data-es','Escribir por WhatsApp');b.setAttribute('data-en','Message on WhatsApp');b.textContent=b.getAttribute(window.VHL_LANG==='en'?'data-en':'data-es');
+}
+
+// ---------- Idioma (ES por defecto, EN opcional) ----------
+var LANG_KEY='vhl-lang';
+var META={
+  es:{title:document.title,desc:document.querySelector('meta[name="description"]').content},
+  en:{title:'Vivi Henriquez Leather | Handmade leather pieces from Coyhaique, Patagonia',desc:'Leather pieces handmade in Coyhaique, Patagonia: bags, toiletry bags, wallets and accessories. Lo rústico del cuero.'}
+};
+function applyTranslations(lang){
+  window.VHL_LANG=lang;
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-en]').forEach(function(el){
+    if(!el.hasAttribute('data-es')) el.setAttribute('data-es',el.textContent);
+    el.textContent=el.getAttribute(lang==='en'?'data-en':'data-es');
+  });
+  document.querySelectorAll('[data-en-alt]').forEach(function(el){
+    if(!el.hasAttribute('data-es-alt')) el.setAttribute('data-es-alt',el.alt);
+    el.alt=el.getAttribute(lang==='en'?'data-en-alt':'data-es-alt');
+  });
+  var bg=document.getElementById('burger');
+  bg.setAttribute('aria-label',lang==='en'?'Menu':'Menú');
+  document.title=META[lang].title;
+  document.querySelector('meta[name="description"]').content=META[lang].desc;
+  ['es','en'].forEach(function(l){document.getElementById('lang-'+l).setAttribute('aria-pressed',String(l===lang))});
+  setWhatsApp();
+}
+function initialLang(){
+  if(/bot|crawl|spider|slurp|lighthouse|pagespeed|facebookexternalhit|whatsapp/i.test(navigator.userAgent)) return 'es';
+  try{var s=localStorage.getItem(LANG_KEY); if(s==='es'||s==='en') return s;}catch(e){}
+  return /^es\b/i.test(navigator.language||'es')?'es':'en';
+}
+document.querySelectorAll('.lang button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var l=b.dataset.lang; try{localStorage.setItem(LANG_KEY,l)}catch(e){}
+    applyTranslations(l);
+  });
+});
+// ---------- Menú hamburguesa ----------
+(function(){
+  var btn=document.getElementById('burger'), menu=document.getElementById('menu');
+  function close(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false')}
+  btn.addEventListener('click',function(){var o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',String(o))});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  document.addEventListener('click',function(e){if(!e.target.closest('.nav'))close()});
 })();
+applyTranslations(initialLang());
 </script>
 </body>
 </html>
