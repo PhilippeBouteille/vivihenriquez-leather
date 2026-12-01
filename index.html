@@ -198,6 +198,15 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rg
 .canal a{text-decoration:none;border-bottom:1px solid var(--cuero)}
 .canal a:hover{color:var(--camel)}
 .placeholder{color:var(--camel);font-style:italic}
+@media (max-width:760px){
+  .contacto-grid{grid-template-columns:1fr;gap:2.75rem}
+  .contacto .lead{margin-bottom:1.6rem}
+  .contacto .ctas{flex-direction:column}
+  .contacto .ctas .btn{justify-content:center;width:100%}
+  .canal{grid-template-columns:1fr;gap:.35rem;padding-block:1.1rem}
+  .canal dd{font-size:1.125rem}
+  .foot{flex-direction:column;align-items:flex-start;gap:.6rem}
+}
 
 footer{padding-block:2.2rem;color:var(--muted);font-size:.8125rem}
 .foot{display:flex;flex-wrap:wrap;gap:.8rem 2rem;justify-content:space-between;align-items:center;padding-top:1.6rem}
