@@ -154,11 +154,18 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rg
 .item .ph{overflow:hidden;background:var(--ink)}
 .item img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s ease}
 .item:hover img{transform:scale(1.035)}
-.item figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.item figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.25rem 1rem}
 .item h3{font-size:1.35rem}
-.item .tag{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.item .tag{grid-column:1/-1;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .item.wide{grid-column:span 2}
-.item.wide img{aspect-ratio:8/5}
+.item.wide img{aspect-ratio:8/5;object-position:50% 90%}
+.price{color:var(--camel);font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+.otros{margin-top:clamp(3rem,6vw,4.5rem)}
+.otros h3{font-size:1.75rem;margin-bottom:1.2rem}
+.otros ul{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(2rem,5vw,4rem)}
+.otros li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-block:.8rem;border-bottom:1px dashed var(--stitch);break-inside:avoid}
+.otros .nota{margin-top:1.2rem;font-size:.875rem;color:var(--muted)}
+@media (max-width:620px){.otros ul{columns:1}}
 @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.item.wide{grid-column:auto}.item.wide img{aspect-ratio:4/5}}
 @media (max-width:520px){.grid{grid-template-columns:1fr}.item.wide{grid-column:auto}.item.wide img{aspect-ratio:4/5}}
 
@@ -281,37 +288,53 @@ footer{padding-block:2.2rem;color:var(--muted);font-size:.8125rem}
 
       <div class="grid">
         <figure class="item wide">
-          <div class="ph"><img src="img/tote.jpg" alt="Bolso tote de cuero café con bolsillo frontal y remaches" data-en-alt="Brown leather tote with front pocket and rivets" loading="lazy" width="825" height="1100"></div>
-          <figcaption><h3 data-en="Riveted tote">Tote con remaches</h3><span class="tag" data-en="Bags">Bolsos</span></figcaption>
+          <div class="ph"><img src="img/tote.jpg" alt="Bolso tote de cuero café con bolsillo frontal y remaches" data-en-alt="Brown leather tote with front pocket and rivets" loading="lazy" width="1100" height="1458"></div>
+          <figcaption><h3 data-en="Riveted tote">Tote con remaches</h3><p class="price" data-en="CLP 70,000">$70.000</p><span class="tag" data-en="Bags">Bolsos</span></figcaption>
         </figure>
         <figure class="item">
           <div class="ph"><img src="img/copero.jpg" alt="Porta copa de cuero con correa, sosteniendo una copa de vino" data-en-alt="Leather wine glass holder with strap, holding a glass" loading="lazy" width="825" height="1100"></div>
-          <figcaption><h3 data-en="Wine glass holder">Porta copa</h3><span class="tag" data-en="Accessories">Accesorios</span></figcaption>
+          <figcaption><h3 data-en="Wine glass holder">Porta copa</h3><p class="price" data-en="CLP 25,000">$25.000</p><span class="tag" data-en="Accessories">Accesorios</span></figcaption>
         </figure>
         <figure class="item">
-          <div class="ph"><img src="img/neceser-campo.jpg" alt="Neceser de cuero camel con monograma VL grabado, sobre un tronco al aire libre" data-en-alt="Camel leather toiletry bag with stamped VL monogram, on a log outdoors" loading="lazy" width="825" height="1100"></div>
-          <figcaption><h3 data-en="Toiletry bag">Neceser</h3><span class="tag" data-en="Travel">Viaje</span></figcaption>
+          <div class="ph"><img src="img/neceser-campo.jpg" alt="Neceser de cuero camel granulado con cierre, sobre una mesa de madera frente a la ventana" data-en-alt="Pebbled camel leather toiletry bag with zip, on a wooden table by a window" loading="lazy" width="880" height="1100"></div>
+          <figcaption><h3 data-en="Toiletry bag">Neceser</h3><p class="price" data-en="CLP 40,000">$40.000</p><span class="tag" data-en="Travel">Viaje</span></figcaption>
         </figure>
         <figure class="item">
-          <div class="ph"><img src="img/tarjeteros.jpg" alt="Dos tarjeteros de cuero, camel y café, con broche" data-en-alt="Two leather card holders, camel and brown, with snap" loading="lazy" width="1100" height="1100"></div>
-          <figcaption><h3 data-en="Card holders">Tarjeteros</h3><span class="tag" data-en="Small leather goods">Pequeña marroquinería</span></figcaption>
+          <div class="ph"><img src="img/tarjeteros.jpg" alt="Dos estuches de naipes de cuero, camel y café" data-en-alt="Two leather playing card cases, camel and brown" loading="lazy" width="1100" height="1100"></div>
+          <figcaption><h3 data-en="Playing card case">Estuche de naipes</h3><p class="price" data-en="CLP 22,000">$22.000</p><span class="tag" data-en="Small leather goods">Pequeña marroquinería</span></figcaption>
         </figure>
         <figure class="item">
-          <div class="ph"><img src="img/chaleco.jpg" alt="Chaleco de gamuza café con cordones en los costados" data-en-alt="Brown suede vest with side lacing" loading="lazy" width="825" height="1100"></div>
-          <figcaption><h3 data-en="Suede vest">Chaleco de gamuza</h3><span class="tag" data-en="Clothing">Prendas</span></figcaption>
+          <div class="ph"><img src="img/chaleco.jpg" alt="Chaqueta tipo bolero de gamuza café con cordones en los costados" data-en-alt="Brown suede bolero-style jacket with side lacing" loading="lazy" width="825" height="1094"></div>
+          <figcaption><h3 data-en="Bolero-style jacket">Chaqueta tipo bolero</h3><p class="price" data-en="CLP 95,000">$95.000</p><span class="tag" data-en="Clothing">Prendas</span></figcaption>
         </figure>
         <figure class="item">
-          <div class="ph"><img src="img/billeteras-sobre.jpg" alt="Dos billeteras largas tipo sobre, en cuero café y negro" data-en-alt="Two long envelope wallets in brown and black leather" loading="lazy" width="1100" height="1100"></div>
-          <figcaption><h3 data-en="Envelope wallet">Billetera sobre</h3><span class="tag" data-en="Small leather goods">Pequeña marroquinería</span></figcaption>
+          <div class="ph"><img src="img/billeteras-sobre.jpg" alt="Dos porta lentes de cuero, café y negro" data-en-alt="Two leather glasses cases, brown and black" loading="lazy" width="1100" height="1100"></div>
+          <figcaption><h3 data-en="Glasses case">Porta lentes</h3><p class="price" data-en="CLP 25,000">$25.000</p><span class="tag" data-en="Small leather goods">Pequeña marroquinería</span></figcaption>
         </figure>
         <figure class="item">
           <div class="ph"><img src="img/tabaquera.jpg" alt="Tabaquera de cuero con correa de cierre y monograma grabado" data-en-alt="Leather tobacco pouch with wrap strap and stamped monogram" loading="lazy" width="1100" height="1100"></div>
-          <figcaption><h3 data-en="Tobacco pouch">Tabaquera</h3><span class="tag" data-en="Accessories">Accesorios</span></figcaption>
+          <figcaption><h3 data-en="Tobacco pouch">Tabaquera</h3><p class="price" data-en="CLP 30,000">$30.000</p><span class="tag" data-en="Accessories">Accesorios</span></figcaption>
         </figure>
         <figure class="item">
-          <div class="ph"><img src="img/estuche.jpg" alt="Estuche de cuero café envejecido con cierre y grabado VL" data-en-alt="Distressed brown leather zip pouch with VL stamp" loading="lazy" width="825" height="1100"></div>
-          <figcaption><h3 data-en="Zip pouch">Estuche</h3><span class="tag" data-en="Travel">Viaje</span></figcaption>
+          <div class="ph"><img src="img/estuche.jpg" alt="Yerbatero de cuero café envejecido con cierre y grabado VL, sobre un tronco junto a un mate" data-en-alt="Distressed brown leather yerba mate pouch with VL stamp, on a log next to a mate cup" loading="lazy" width="825" height="1094"></div>
+          <figcaption><h3 data-en="Yerba mate pouch">Yerbatero</h3><p class="price" data-en="CLP 25,000">$25.000</p><span class="tag" data-en="Accessories">Accesorios</span></figcaption>
         </figure>
+      </div>
+
+      <div class="otros">
+        <h3 data-en="Other products">Otros productos</h3>
+        <ul>
+          <li><span data-en="iPad sleeve">Estuche iPad</span><span class="price" data-en="CLP 35,000">$35.000</span></li>
+          <li><span data-en="Pipe case">Estuche pipa</span><span class="price" data-en="CLP 30,000">$30.000</span></li>
+          <li><span data-en="Pipe holder">Porta pipas</span><span class="price" data-en="CLP 25,000">$25.000</span></li>
+          <li><span data-en="Fly wallet">Porta moscas</span><span class="price" data-en="CLP 25,000">$25.000</span></li>
+          <li><span data-en="Small leather pouch">Bolsita de cuero</span><span class="price" data-en="CLP 20,000">$20.000</span></li>
+          <li><span data-en="Black leather cuff">Brazalete negro</span><span class="price" data-en="CLP 20,000">$20.000</span></li>
+          <li><span data-en="Coin purse">Monedero</span><span class="price" data-en="CLP 20,000">$20.000</span></li>
+          <li><span data-en="Thermos holder">Porta termos</span><span class="price" data-en="CLP 20,000">$20.000</span></li>
+          <li><span data-en="Keyrings">Llaveros</span><span class="price" data-en="CLP 10,000">$10.000</span></li>
+        </ul>
+        <p class="nota" data-en="Prices in Chilean pesos. Message me to check availability.">Precios en pesos chilenos. Consulta disponibilidad por mensaje.</p>
       </div>
     </div>
   </section>
@@ -355,7 +378,7 @@ footer{padding-block:2.2rem;color:var(--muted);font-size:.8125rem}
       <div class="ig-grid">
         <a href="https://www.instagram.com/vivihenriquezleather13/" target="_blank" rel="noopener"><img src="img/copero-colgado.jpg" alt="Porta copa colgado de una rama" loading="lazy"></a>
         <a href="https://www.instagram.com/vivihenriquezleather13/" target="_blank" rel="noopener"><img src="img/tote.jpg" alt="Tote de cuero" loading="lazy"></a>
-        <a href="https://www.instagram.com/vivihenriquezleather13/" target="_blank" rel="noopener"><img src="img/neceser-campo.jpg" alt="Neceser en el campo" loading="lazy"></a>
+        <a href="https://www.instagram.com/vivihenriquezleather13/" target="_blank" rel="noopener"><img src="img/neceser-campo.jpg" alt="Neceser de cuero camel" loading="lazy"></a>
         <a href="https://www.instagram.com/vivihenriquezleather13/" target="_blank" rel="noopener"><img src="img/tabaquera.jpg" alt="Tabaquera de cuero" loading="lazy"></a>
       </div>
       <a class="btn btn-line" href="https://www.instagram.com/vivihenriquezleather13/" target="_blank" rel="noopener" data-en="View on Instagram">Ver en Instagram</a>
