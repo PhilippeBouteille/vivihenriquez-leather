@@ -165,6 +165,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rg
 .otros ul{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(2rem,5vw,4rem)}
 .otros li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-block:.8rem;border-bottom:1px dashed var(--stitch);break-inside:avoid}
 .otros .nota{margin-top:1.2rem;font-size:.875rem;color:var(--muted)}
+.otros .nota+.nota{margin-top:.4rem}
 @media (max-width:620px){.otros ul{columns:1}}
 @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.item.wide{grid-column:auto}.item.wide img{aspect-ratio:4/5}}
 @media (max-width:520px){.grid{grid-template-columns:1fr}.item.wide{grid-column:auto}.item.wide img{aspect-ratio:4/5}}
@@ -218,6 +219,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rg
 footer{padding-block:2.2rem;color:var(--muted);font-size:.8125rem}
 .foot{display:flex;flex-wrap:wrap;gap:.8rem 2rem;justify-content:space-between;align-items:center;padding-top:1.6rem}
 .foot img{height:34px;width:auto;opacity:.85}
+.foot a{text-decoration:none;border-bottom:1px solid var(--cuero)}
+.foot a:hover{color:var(--camel)}
 </style>
 </head>
 <body>
@@ -338,6 +341,7 @@ footer{padding-block:2.2rem;color:var(--muted);font-size:.8125rem}
           <li><span data-en="Keyrings">Llaveros</span><span class="price" data-en="CLP 10,000">$10.000</span></li>
         </ul>
         <p class="nota" data-en="Prices in Chilean pesos. Message me to check availability.">Precios en pesos chilenos. Consulta disponibilidad por mensaje.</p>
+        <p class="nota" data-en="Products depend on the leather and colours in stock. Other designs and colours can be made to order.">Los productos están sujetos al stock disponible de cuero y colores. También se pueden hacer a pedido otros diseños y colores.</p>
       </div>
     </div>
   </section>
@@ -413,6 +417,7 @@ footer{padding-block:2.2rem;color:var(--muted);font-size:.8125rem}
     <div class="foot">
       <img src="img/logo.png" alt="VL" width="666" height="505">
       <span>Vivi Henriquez Leather · Lo rústico del cuero · Coyhaique, Patagonia</span>
+      <a href="mailto:vivihenriquez@gmail.com">vivihenriquez@gmail.com</a>
       <span>© 2026</span>
     </div>
   </div>
